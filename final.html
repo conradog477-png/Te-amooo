@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Un Camino de Perdón ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS INTEGRADO - DISEÑO EXACTO DEL VIDEO */
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(180deg, #ffb3c1 0%, #ffccac 50%, #ffb347 100%);
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .main-app {
+            width: 90%;
+            max-width: 380px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #b8860b;
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .icon-row {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .icon-item {
+            background: rgba(255, 255, 255, 0.4);
+            padding: 15px;
+            border-radius: 18px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .temple-container {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 40px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .temple-svg {
+            width: 100%;
+            max-width: 200px;
+            filter: drop-shadow(0 0 5px rgba(255,255,255,0.8));
+        }
+
+        .dot {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid white;
+        }
+        #dot-1 { top: 15%; left: 50%; transform: translateX(-50%); background: #ffd700; }
+        #dot-2 { bottom: 35%; left: 25%; background: #ffb347; }
+        #dot-3 { bottom: 35%; right: 25%; background: #ffb3c1; }
+
+        .quote-box {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 15px;
+            border-radius: 15px;
+            font-style: italic;
+            color: #222;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .btn-crear {
+            background: #fff;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 700;
+            color: #444;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+
+        /* Lluvia Animación */
+        .emoji-rain {
+            position: fixed;
+            top: -50px;
+            z-index: 1000;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* Modal */
+        #modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.3);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: white;
+            width: 80%;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-app">
+        <h1>UN CAMINO DE PERDÓN ✨</h1>
+
+        <div class="icon-row">
+            <div class="icon-item" onclick="rain('❤️')">❤️</div>
+            <div class="icon-item" onclick="rain('📖')">📖</div>
+            <div class="icon-item" onclick="rain('🌻')">🌻</div>
+            <div class="icon-item" onclick="rain('✨')">✨</div>
+        </div>
+
+        <div class="temple-container">
+            <svg class="temple-svg" viewBox="0 0 100 120">
+                <rect x="15" y="70" width="70" height="45" fill="white" />
+                <rect x="25" y="55" width="50" height="20" fill="white" />
+                <polygon points="50,5 56,55 44,55" fill="white" />
+                <circle cx="50" cy="5" r="2.5" fill="#ffd700" />
+                <polygon points="30,25 34,55 26,55" fill="white" />
+                <polygon points="70,25 74,55 66,55" fill="white" />
+            </svg>
+            <div class="dot" id="dot-1" onclick="pop('Mosíah 2:17: «Cuando os halláis al servicio de vuestros semejantes, solo estáis al servicio de vuestro Dios».')"></div>
+            <div class="dot" id="dot-2" onclick="pop('💖 Perdón por hacerte sentir mal. Mi intención nunca fue esa. Te quiero mucho.')"></div>
+            <div class="dot" id="dot-3" onclick="pop('✨ Prometo esforzarme más para que siempre estés feliz. Sos lo más importante.')"></div>
+        </div>
+
+        <div class="quote-box">
+            "Donde la familia se sella por tiempo y eternidad, se construye el verdadero hogar."
+        </div>
+
+        <button class="btn-crear">Crear Recuerdo ❤️</button>
+    </div>
+
+    <div id="modal" onclick="this.style.display='none'">
+        <div class="modal-content">
+            <p id="modal-text"></p>
+            <p style="font-size: 0.7rem; color: #aaa;">Toca para cerrar</p>
+        </div>
+    </div>
+
+    <script>
+        // JS INTEGRADO
+        function rain(emoji) {
+            for (let i = 0; i < 35; i++) {
+                const e = document.createElement('div');
+                e.className = 'emoji-rain';
+                e.textContent = emoji;
+                e.style.left = Math.random() * 100 + 'vw';
+                e.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                e.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                document.body.appendChild(e);
+                setTimeout(() => e.remove(), 4000);
+            }
+        }
+
+        function pop(txt) {
+            document.getElementById('modal-text').textContent = txt;
+            document.getElementById('modal').style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
